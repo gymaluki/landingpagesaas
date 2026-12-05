@@ -1,6 +1,6 @@
 const { listAffiliates, createAffiliate, deleteAffiliate } = require('./_db');
 
-const RESERVED_SLUGS = ['afiliados', 'api', 'assets', 'index.html', 'readme', 'fonte-editavel'];
+const RESERVED_SLUGS = ['afiliados', 'obrigado', 'api', 'assets', 'index.html', 'readme', 'fonte-editavel'];
 
 function slugify(raw) {
   return String(raw || '')

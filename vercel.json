@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/afiliados", "destination": "/api/afiliados" },
+    { "source": "/obrigado", "destination": "/api/obrigado" },
     { "source": "/:slug", "destination": "/api/affiliate-page?slug=:slug" }
   ],
   "functions": {
