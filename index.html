@@ -144,8 +144,12 @@ h1{font-size:28px!important}
 h2{font-size:23px!important}
 }
 @media(max-width:620px){
-#topo .an.a3{flex-direction:column;align-items:stretch;gap:12px;margin-top:30px!important}
-#topo .an.a3 a.btn{width:100%;justify-content:center;padding:17px 22px!important;font-size:16px!important;border-radius:18px!important}
+#topo .herosub{display:block!important}
+#topo .an.a3{flex-direction:column;align-items:stretch;gap:12px;margin-top:26px!important}
+#topo .an.a3 a.btn{width:100%;justify-content:center;padding:17px 22px!important;font-size:15px!important;border-radius:999px!important;text-transform:uppercase;letter-spacing:.5px}
+#topo .an.a3 a.btn.pulse svg{display:none}
+#topo .an.a3 a.btn.pulse::before{content:"⚡";margin-right:2px;font-size:16px}
+#topo .an.a3 a.btn:not(.pulse)::after{content:"→";margin-left:4px;font-size:16px}
 h1 span[style*="ffd21f"]{display:block;font-size:1.3em;margin-top:2px}
 }
 .kdot{width:6px;height:6px;border-radius:50%;background:#f8c000;display:inline-block;align-self:center;flex:none}
@@ -221,6 +225,7 @@ h1 span[style*="ffd21f"]{display:block;font-size:1.3em;margin-top:2px}
 <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd21f" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
 +5.000 vendedores já vendem com a Forboox</div>
 <h1 class="an a2" style="margin:34px auto 0;max-width:760px;font-size:60px;line-height:1.08;font-weight:700;letter-spacing:-1.5px">Venda produtos direto da fábrica <span style="color:#ffd21f">sem ter estoque!</span></h1>
+<p class="herosub" style="display:none;margin:18px auto 0;max-width:520px;color:#8b93a3;font-size:15px;line-height:1.6">Escolha o plano ideal pro seu negócio e comece a vender sem comprar estoque.</p>
 <div class="an a3" style="margin-top:44px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
 <a class="btn pulse shine" href="#entrar" style="display:inline-flex;align-items:center;gap:12px;background:#f8c000;color:#17120a;font-weight:600;font-size:18px;padding:18px 38px;border-radius:999px;box-shadow:0 10px 36px rgba(248,192,0,0.5)">Começar agora
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17120a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
