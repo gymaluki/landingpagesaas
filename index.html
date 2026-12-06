@@ -179,15 +179,19 @@ h2{font-size:23px!important}
 .marquee-track{display:flex;gap:56px;width:max-content;animation:marquee 26s linear infinite}
 .marquee-wrap:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.partner-item{display:flex;align-items:center;gap:12px;white-space:nowrap;color:#9aa3b2;font-weight:700;font-size:18px;opacity:.82;transition:opacity .3s ease,color .3s ease,transform .3s ease}
+.partner-item{display:flex;align-items:center;gap:12px;white-space:nowrap;color:#6b7280;font-weight:700;font-size:18px;opacity:.4;transition:opacity .3s ease,color .3s ease,transform .3s ease}
 .partner-item:hover{opacity:1;color:#fff;transform:translateY(-2px)}
-.partner-ico{width:34px;height:34px;border-radius:10px;background:rgba(248,192,0,0.07);border:1px solid rgba(248,192,0,0.18);display:flex;align-items:center;justify-content:center;flex:none;color:#ffd21f;font-weight:800;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.partner-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;flex:none;color:#8a8f99;font-weight:800;font-size:14px;font-family:ui-monospace,Menlo,monospace}
 @media(prefers-reduced-motion: reduce){.marquee-track{animation:none}}
 </style>
 </head><body>
 
 <div class="bg-underlay" aria-hidden="true"><div class="bg-blob b1"></div><div class="bg-blob b2"></div><div class="bg-blob b3"></div><div class="bg-grain"></div></div>
 <div style="font-family:'DM Sans',system-ui,sans-serif;color:#fff;background-color:#0a0a0a;overflow-x:clip">
+
+<div style="background:linear-gradient(180deg,#ffdc4f,#f0b400);padding:11px 16px;text-align:center;position:relative;z-index:50">
+<span style="font-weight:800;font-size:13px;letter-spacing:4px;color:#17120a;text-transform:uppercase">— Promoção —</span>
+</div>
 
 <!-- HEADER -->
 <header style="position:sticky;top:0;z-index:40;padding:14px 16px 0">
@@ -208,7 +212,9 @@ h2{font-size:23px!important}
 <!-- HERO -->
 <section id="topo" style="position:relative;isolation:isolate;padding:110px 24px 0;text-align:center;background:radial-gradient(ellipse 1000px 560px at 50% -8%,rgba(248,192,0,0.1),transparent 60%),transparent">
 <div class="orb" style="left:6%;top:140px;width:280px;height:280px"></div><div class="orb orb2" style="right:5%;top:380px;width:340px;height:340px"></div>
-<div class="an a1 kicker" style="font-size:14px;letter-spacing:2.5px"><span class="kdot ping"></span>Mercado Livre <b>·</b> Shopee <b>·</b> entrega pelo fornecedor</div>
+<div class="an a1" style="display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:999px;border:1px solid rgba(248,192,0,0.35);background:rgba(248,192,0,0.07);font-size:13px;letter-spacing:1.5px;font-weight:800;color:#ffd21f;text-transform:uppercase">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd21f" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
++5.000 vendedores já vendem com a Forboox</div>
 <h1 class="an a2" style="margin:34px auto 0;max-width:760px;font-size:60px;line-height:1.08;font-weight:700;letter-spacing:-1.5px">Venda produtos direto da fábrica <span style="color:#ffd21f">sem ter estoque!</span></h1>
 <div class="an a3" style="margin-top:44px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
 <a class="btn pulse shine" href="#entrar" style="display:inline-flex;align-items:center;gap:12px;background:#f8c000;color:#17120a;font-weight:600;font-size:18px;padding:18px 38px;border-radius:999px;box-shadow:0 10px 36px rgba(248,192,0,0.5)">Começar agora
