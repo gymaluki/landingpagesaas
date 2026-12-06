@@ -40,7 +40,7 @@ a{text-decoration:none}
 .hov:hover{transform:translateY(-6px)}
 .glow{animation:glow 3s ease-in-out infinite}
 @supports (animation-timeline:view()){
-@keyframes rv{from{opacity:.25;transform:translateY(44px)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:.25;transform:translateY(44px) rotate(0deg)}to{opacity:1;transform:translateY(0) rotate(var(--rot,0deg))}}
 .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% entry 45%}
 }
 
@@ -94,8 +94,8 @@ h1,h2{font-family:'Space Grotesk',sans-serif}
 .kicker::before{content:'';display:inline-block;width:16px;height:2px;background:#17120a;border-radius:2px}
 .kicker b{color:#17120a;font-weight:800;font-size:14px}
 .ibadge{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:10px;background:#000;border:2.5px solid #f8c000;flex:none;box-shadow:4px 4px 0 rgba(248,192,0,0.3);transform:rotate(-3deg)}
-.stepcard{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease;transform:rotate(-1deg)}
-.stepcard:nth-child(even){transform:rotate(1deg)}
+.stepcard{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease;--rot:-1deg}
+.stepcard:nth-child(even){--rot:1deg}
 .stepcard:hover{transform:translateY(-8px) rotate(0deg)!important;border-color:#ffd21f;box-shadow:10px 10px 0 rgba(248,192,0,0.3)}
 .stepcard:hover .ibadge{transform:scale(1.08) rotate(0deg)}
 .stepcard .ibadge{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
