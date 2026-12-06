@@ -15,6 +15,7 @@ a{text-decoration:none}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @keyframes gridmove{to{background-position:48px 48px,48px 48px}}
+@keyframes dotsmove{to{background-position:0 0,34px 34px}}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(248,192,0,0)}50%{box-shadow:0 0 44px rgba(248,192,0,.25)}}
 .an{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
@@ -31,6 +32,7 @@ a{text-decoration:none}
 .mods>div{animation:floaty 6s ease-in-out infinite}
 .mods>div:nth-child(2){animation-delay:-1.2s}.mods>div:nth-child(3){animation-delay:-2.4s}.mods>div:nth-child(4){animation-delay:-3.6s}.mods>div:nth-child(5){animation-delay:-4.8s}
 .gridmove{animation:gridmove 30s linear infinite}
+.dotsmove{animation:dotsmove 50s linear infinite}
 .marq{display:flex;flex-wrap:nowrap;width:5236px;animation:marquee 45s linear infinite}
 .marqwrap:hover .marq{animation-play-state:paused}
 .rev{animation-direction:reverse}
@@ -135,7 +137,7 @@ body{overflow-x:hidden;overscroll-behavior:none}
 </style>
 </head><body>
 
-<div style="font-family:'DM Sans',system-ui,sans-serif;color:#fff;background-color:#090b10;overflow-x:clip">
+<div style="font-family:'DM Sans',system-ui,sans-serif;color:#fff;background-color:#090b10;background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(248,192,0,0.08),transparent 60%),radial-gradient(circle,rgba(248,192,0,0.1) 1px,transparent 1.5px);background-size:100% 100%,34px 34px;background-position:0 0,0 0;overflow-x:clip" class="dotsmove">
 
 <!-- HEADER -->
 <header style="position:sticky;top:0;z-index:40;padding:14px 16px 0">
