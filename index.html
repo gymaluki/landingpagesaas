@@ -92,7 +92,7 @@ body{overflow-x:hidden;overscroll-behavior:none}
 .kicker::before{content:'';display:inline-block;width:26px;height:2px;background:#f8c000;border-radius:2px}
 .kicker b{color:#ffd21f;font-weight:800;font-size:15px}
 .ibadge{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,rgba(248,192,0,0.16),rgba(248,192,0,0.05));border:1px solid rgba(248,192,0,0.25);flex:none}
-.stepcard{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
+.stepcard{position:relative;z-index:1;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
 .stepcard:hover{transform:translateY(-8px);border-color:rgba(248,192,0,0.5);box-shadow:0 24px 50px rgba(248,192,0,0.16)}
 .stepcard:hover .ibadge{transform:scale(1.08) rotate(-4deg)}
 .stepcard .ibadge{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
