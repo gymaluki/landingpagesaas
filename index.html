@@ -59,7 +59,7 @@ body{overflow-x:hidden;overscroll-behavior:none}
 .c100{animation-name:cnt100}.c100::after{content:"%"}
 @supports (animation-timeline:view()){.num{animation-timeline:view();animation-range:entry 10% entry 70%;animation-duration:auto}}
 @keyframes drift{0%,100%{translate:0 0}50%{translate:50px 36px}}
-.orb{position:absolute;z-index:-1;border-radius:50%;background:rgba(0,0,0,0);filter:blur(34px);pointer-events:none;animation:drift 14s ease-in-out infinite}
+.orb{position:absolute;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(248,192,0,0.22),transparent 70%);filter:blur(34px);pointer-events:none;animation:drift 14s ease-in-out infinite}
 .orb2{animation-duration:18s;animation-delay:-6s}
 .navl{position:relative;color:#c3cad6;font-size:15px;transition:color .2s}.navl:hover{color:#ffd21f}.navl::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#ffd21f;transform:scaleX(0);transform-origin:center;transition:transform .25s}.navl:hover::after{transform:scaleX(1)}@keyframes headerIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}header{animation:headerIn .7s ease-out}
 @media(max-width:760px){.pillnav{display:none!important}.pillbar{padding-left:14px!important;gap:8px!important}.pillbar>div:last-child{gap:12px!important}.pillogin{font-size:14px!important}.pillbar a,.pillbar span{white-space:nowrap}.pillbar img{height:30px!important}.pillbar span{font-size:15px!important}.pillbar .btn{padding:10px 14px!important;font-size:13px!important;gap:6px!important}}
@@ -173,7 +173,7 @@ h2{font-size:23px!important}
 </header>
 
 <!-- HERO -->
-<section id="topo" style="position:relative;isolation:isolate;padding:110px 24px 0;text-align:center;background:#080b14">
+<section id="topo" style="position:relative;isolation:isolate;padding:110px 24px 0;text-align:center;background:radial-gradient(ellipse 1000px 560px at 50% -8%,rgba(248,192,0,0.1),transparent 60%),#080b14">
 <div class="orb" style="left:6%;top:140px;width:280px;height:280px"></div><div class="orb orb2" style="right:5%;top:380px;width:340px;height:340px"></div>
 <div class="an a1 kicker" style="font-size:14px;letter-spacing:2.5px"><span class="kdot ping"></span>Mercado Livre <b>·</b> Shopee <b>·</b> entrega pelo fornecedor</div>
 <h1 class="an a2" style="margin:34px auto 0;max-width:760px;font-size:60px;line-height:1.08;font-weight:700;letter-spacing:-1.5px">Venda produtos direto da fábrica <span style="color:#ffd21f">sem ter estoque!</span></h1>
