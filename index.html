@@ -230,17 +230,28 @@ h2.rv{margin-top:16px!important}
 <!-- HERO -->
 <section id="topo" style="position:relative;isolation:isolate;padding:110px 24px 0;text-align:center;overflow:hidden;background:radial-gradient(ellipse 1000px 560px at 50% -8%,rgba(248,192,0,0.1),transparent 60%),radial-gradient(ellipse 900px 900px at 100% 45%,rgba(248,192,0,0.16),transparent 65%),transparent">
 <div class="orb" style="left:6%;top:140px;width:280px;height:280px"></div><div class="orb orb2" style="right:5%;top:380px;width:340px;height:340px"></div>
-<svg aria-hidden="true" width="420" height="420" viewBox="0 0 420 420" style="position:absolute;right:-140px;top:50%;transform:translateY(-50%);z-index:-1;opacity:.4;pointer-events:none">
+<svg aria-hidden="true" width="420" height="420" viewBox="0 0 420 420" style="position:absolute;right:-140px;top:50%;transform:translateY(-50%);z-index:-1;opacity:.55;pointer-events:none">
 <circle cx="210" cy="210" r="205" fill="url(#heroGlow)"/>
-<circle cx="210" cy="210" r="188" stroke="#f8c000" stroke-width="1.5" opacity=".5" fill="none"/>
-<g stroke="#f8c000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".85">
-<path d="M108 196 L166 172 Q188 163 206 179 L252 218"/>
-<path d="M312 196 L254 172 Q232 163 214 179 L168 218"/>
-<path d="M150 236 L188 262 Q210 276 232 262 L270 236"/>
-<path d="M132 210 L90 240 Q80 249 92 261 L118 286"/>
-<path d="M288 210 L330 240 Q340 249 328 261 L302 286"/>
+<ellipse cx="210" cy="210" rx="196" ry="172" fill="#17120a"/>
+<ellipse cx="210" cy="210" rx="178" ry="155" fill="url(#heroCoin)"/>
+<ellipse cx="210" cy="210" rx="178" ry="155" fill="none" stroke="#17120a" stroke-width="3" opacity=".5"/>
+<ellipse cx="210" cy="152" rx="112" ry="40" fill="#fff" opacity=".18"/>
+<g fill="#17120a">
+<rect x="60" y="178" width="66" height="62" rx="10"/>
+<polygon points="126,183 203,199 203,221 126,237"/>
+<rect x="294" y="178" width="66" height="62" rx="10"/>
+<polygon points="294,183 217,199 217,221 294,237"/>
+<path d="M210,181 L240,197 L240,223 L210,239 L180,223 L180,197 Z"/>
 </g>
-<defs><radialGradient id="heroGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f8c000" stop-opacity=".45"/><stop offset="100%" stop-color="#f8c000" stop-opacity="0"/></radialGradient></defs>
+<g stroke="#f0b000" stroke-width="4" stroke-linecap="round" opacity=".9">
+<line x1="195" y1="195" x2="186" y2="223"/>
+<line x1="210" y1="191" x2="202" y2="227"/>
+<line x1="225" y1="195" x2="216" y2="223"/>
+</g>
+<defs>
+<radialGradient id="heroGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f8c000" stop-opacity=".45"/><stop offset="100%" stop-color="#f8c000" stop-opacity="0"/></radialGradient>
+<linearGradient id="heroCoin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe27a"/><stop offset="100%" stop-color="#f0b000"/></linearGradient>
+</defs>
 </svg>
 <div class="an a1" style="display:inline-flex;align-items:center;gap:10px;padding:11px 24px;border-radius:999px;border:1px solid rgba(248,192,0,0.35);background:rgba(248,192,0,0.07);font-size:13px;letter-spacing:1.5px;font-weight:800;color:#ffd21f;text-transform:uppercase">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd21f" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
