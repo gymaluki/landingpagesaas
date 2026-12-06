@@ -101,20 +101,27 @@ header a[href="#topo"]:hover img{filter:drop-shadow(0 0 14px rgba(248,192,0,0.55
 .kicker::before{content:'';display:inline-block;width:26px;height:2px;background:#f8c000;border-radius:2px}
 .kicker b{color:#ffd21f;font-weight:800;font-size:15px}
 .ibadge{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(248,192,0,0.26),rgba(248,192,0,0.04) 68%);border:1px solid rgba(248,192,0,0.32);box-shadow:0 0 22px rgba(248,192,0,0.22),inset 0 0 14px rgba(248,192,0,0.1);flex:none}
-.stepcard{position:relative;z-index:1;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
-.stepcard:hover{transform:translateY(-8px);border-color:rgba(248,192,0,0.5);box-shadow:0 24px 50px rgba(248,192,0,0.16)}
-.stepcard:hover .ibadge{transform:scale(1.08) rotate(-4deg)}
-.stepcard .ibadge{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
-.stepcard:hover .ibadge{box-shadow:0 0 34px rgba(248,192,0,0.45),inset 0 0 14px rgba(248,192,0,0.16)}
-@keyframes stepping{0%{box-shadow:0 0 0 0 rgba(248,192,0,.65)}8%{box-shadow:0 0 0 10px rgba(248,192,0,0)}100%{box-shadow:0 0 0 10px rgba(248,192,0,0)}}
-.stepping{animation:stepping 2.8s ease-out infinite}
-.stepsgrid .stepcard:nth-child(1) .stepping{animation-delay:0s}
-.stepsgrid .stepcard:nth-child(2) .stepping{animation-delay:.7s}
-.stepsgrid .stepcard:nth-child(3) .stepping{animation-delay:1.4s}
-.stepsgrid .stepcard:nth-child(4) .stepping{animation-delay:2.1s}
-.stepsgrid::before{content:"";position:absolute;top:53px;left:23px;right:23px;height:2px;z-index:0;background:repeating-linear-gradient(90deg,rgba(255,210,31,.55) 0 10px,transparent 10px 22px);background-size:200% 100%;animation:tracewalk 2.8s linear infinite}
-@keyframes tracewalk{from{background-position:0 0}to{background-position:-64px 0}}
-@media (max-width:860px){.stepsgrid::before{display:none}}
+.flowline{position:relative}
+.flowtrack{position:absolute;top:34px;bottom:34px;left:31px;width:2px;background:linear-gradient(180deg,rgba(248,192,0,0.04),rgba(248,192,0,0.4) 12%,rgba(248,192,0,0.4) 88%,rgba(248,192,0,0.04));z-index:0;overflow:hidden;border-radius:2px}
+.flowtrack::after{content:"";position:absolute;inset:-20px 0;background:repeating-linear-gradient(180deg,rgba(255,226,120,0.95) 0 8px,transparent 8px 22px);background-size:100% 200%;animation:flowdown 2.6s linear infinite;mix-blend-mode:screen}
+@keyframes flowdown{from{background-position:0 -60px}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.flowtrack::after{animation:none}}
+.flowstep{display:flex;gap:26px;align-items:flex-start;position:relative;z-index:1;padding:10px 18px 46px 0;margin-left:-18px;border-radius:20px;transition:background .4s ease}
+.flowstep:last-child{padding-bottom:0}
+.flowstep:hover{background:rgba(248,192,0,0.04)}
+.flownode{width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,rgba(248,192,0,0.26),rgba(248,192,0,0.04) 68%),#080b14;border:1px solid rgba(248,192,0,0.35);box-shadow:0 0 0 6px #080b14,0 0 24px rgba(248,192,0,0.22);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+.flowstep:hover .flownode{transform:scale(1.08) rotate(-5deg);box-shadow:0 0 0 6px #080b14,0 0 38px rgba(248,192,0,0.5)}
+.flowstep:last-child .flownode{background:radial-gradient(circle at 50% 36%,#ffe27a,#f8c000 70%);border-color:rgba(248,192,0,0.6);box-shadow:0 0 0 6px #080b14,0 0 34px rgba(248,192,0,0.55)}
+.flowstep:last-child .flownode svg{stroke:#1a1300}
+.flowbody{position:relative;flex:1;min-width:0;padding-top:6px}
+.flowghost{position:absolute;top:-30px;right:0;font-size:84px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(248,192,0,0.16);font-family:ui-monospace,Menlo,monospace;z-index:0;pointer-events:none;user-select:none;transition:-webkit-text-stroke-color .4s ease}
+.flowstep:hover .flowghost{-webkit-text-stroke-color:rgba(248,192,0,0.34)}
+.flowlabel{position:relative;z-index:1;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#ffd21f;font-family:ui-monospace,Menlo,monospace}
+.flowtitle{position:relative;z-index:1;margin-top:10px;font-weight:800;font-size:21px;line-height:1.32;color:#fff;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.flowstep:hover .flowtitle{transform:translateX(6px)}
+.flowbody p{position:relative;z-index:1;margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#8b93a3;max-width:46ch}
+@media (max-width:620px){.flowghost{font-size:56px;top:-20px}.flownode{width:52px;height:52px}.flowtrack{left:25px}}
+@media (max-width:420px){.flowghost{display:none}}
 @media(max-width:760px){
 h1{font-size:34px!important;letter-spacing:-0.5px!important;line-height:1.15!important}
 h2{font-size:28px!important;letter-spacing:-0.3px!important;line-height:1.2!important}
@@ -128,12 +135,6 @@ h2{font-size:23px!important}
 .scrollcue{position:relative;width:22px;height:36px;margin:54px auto 0;border:2px solid rgba(255,255,255,0.22);border-radius:14px}
 .scrollcue::before{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;background:#ffd21f;border-radius:2px;transform:translateX(-50%);animation:scrollwheel 1.8s ease-in-out infinite}
 @keyframes scrollwheel{0%{opacity:1;top:7px}70%{opacity:0;top:18px}100%{opacity:0;top:7px}}
-.passobar{width:34px;height:3px;border-radius:3px;background:rgba(255,210,31,0.15);margin-top:10px;overflow:hidden}
-.passobar span{display:block;height:100%;width:100%;background:#ffd21f;border-radius:3px}
-@supports (animation-timeline:view()){
-@keyframes pbarfill{from{width:0}to{width:100%}}
-.passobar span{animation:pbarfill 1s ease-out both;animation-timeline:view();animation-range:entry 10% entry 60%}
-}
 
 /* === marcador desenhado a mao, troca o texto em gradiente animado === */
 .mark{position:relative;white-space:nowrap;color:#fff}
@@ -717,38 +718,47 @@ h2{font-size:23px!important}
 <div class="kicker"><span class="kdot ping"></span>como funciona</div>
 <h2 class="rv" style="margin:26px auto 0;max-width:740px;font-size:46px;line-height:1.12;font-weight:700;letter-spacing:-1px">Quatro passos entre abrir a conta e receber o primeiro pedido.</h2>
 <div style="width:44px;height:4px;border-radius:4px;background:#f8c000;margin:22px auto 0;box-shadow:0 0 18px rgba(248,192,0,0.6)"></div>
-<div class="stepsgrid" style="max-width:1120px;margin:56px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;text-align:left;position:relative">
+<div class="flowline" style="max-width:660px;margin:60px auto 0;text-align:left">
+<div class="flowtrack" aria-hidden="true"></div>
 
-<div class="rv stepcard" style="background:#080b14;border:1px solid rgba(248,192,0,0.3);border-radius:24px;padding:30px 26px;animation-delay:0s">
-<span class="ibadge stepping"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Mercado Livre"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-<div style="margin-top:18px;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#ffd21f;font-family:ui-monospace,Menlo,monospace">PASSO 01</div>
-<div class="passobar" style="margin-top:9px"><span></span></div>
-<div style="margin-top:16px;font-weight:800;font-size:19px;line-height:1.32;color:#fff">Conecte sua conta do Mercado Livre</div>
-<p style="margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#8b93a3">Login em um clique. A partir daí a Forboox publica, pausa e atualiza anúncios direto na sua conta.</p>
+<div class="rv flowstep" style="animation-delay:0s">
+<span class="flownode"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Mercado Livre"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+<div class="flowbody">
+<span class="flowghost" aria-hidden="true">01</span>
+<div class="flowlabel">PASSO 01</div>
+<div class="flowtitle">Conecte sua conta do Mercado Livre</div>
+<p>Login em um clique. A partir daí a Forboox publica, pausa e atualiza anúncios direto na sua conta.</p>
+</div>
 </div>
 
-<div class="rv stepcard" style="background:#080b14;border:1px solid rgba(248,192,0,0.3);border-radius:24px;padding:30px 26px;animation-delay:0.12s">
-<span class="ibadge stepping"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13 M9 21v-7h6v7 M3 8l9 5 9-5"/></svg></span>
-<div style="margin-top:18px;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#ffd21f;font-family:ui-monospace,Menlo,monospace">PASSO 02</div>
-<div class="passobar" style="margin-top:9px"><span></span></div>
-<div style="margin-top:16px;font-weight:800;font-size:19px;line-height:1.32;color:#fff">Escolha produtos do catálogo</div>
-<p style="margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#8b93a3">Fornecedor nacional, estoque conferido, custo na mesa. Você vê a margem antes de decidir.</p>
+<div class="rv flowstep" style="animation-delay:0.12s">
+<span class="flownode"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13 M9 21v-7h6v7 M3 8l9 5 9-5"/></svg></span>
+<div class="flowbody">
+<span class="flowghost" aria-hidden="true">02</span>
+<div class="flowlabel">PASSO 02</div>
+<div class="flowtitle">Escolha produtos do catálogo</div>
+<p>Fornecedor nacional, estoque conferido, custo na mesa. Você vê a margem antes de decidir.</p>
+</div>
 </div>
 
-<div class="rv stepcard" style="background:#080b14;border:1px solid rgba(248,192,0,0.3);border-radius:24px;padding:30px 26px;animation-delay:0.24s">
-<span class="ibadge stepping"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Publicar anúncio"><path d="M12.586 2.586a2 2 0 0 0-2.828 0L3 9.343a2 2 0 0 0 0 2.828l8.829 8.829a2 2 0 0 0 2.828 0l6.757-6.758a2 2 0 0 0 0-2.828z"/><path d="M8 8h.01"/><path d="M15 9l-6 6"/></svg></span>
-<div style="margin-top:18px;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#ffd21f;font-family:ui-monospace,Menlo,monospace">PASSO 03</div>
-<div class="passobar" style="margin-top:9px"><span></span></div>
-<div style="margin-top:16px;font-weight:800;font-size:19px;line-height:1.32;color:#fff">Publique com preço e título prontos</div>
-<p style="margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#8b93a3">Título, descrição e ficha técnica gerados no padrão do marketplace. Você ajusta o que quiser.</p>
+<div class="rv flowstep" style="animation-delay:0.24s">
+<span class="flownode"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Publicar anúncio"><path d="M12.586 2.586a2 2 0 0 0-2.828 0L3 9.343a2 2 0 0 0 0 2.828l8.829 8.829a2 2 0 0 0 2.828 0l6.757-6.758a2 2 0 0 0 0-2.828z"/><path d="M8 8h.01"/><path d="M15 9l-6 6"/></svg></span>
+<div class="flowbody">
+<span class="flowghost" aria-hidden="true">03</span>
+<div class="flowlabel">PASSO 03</div>
+<div class="flowtitle">Publique com preço e título prontos</div>
+<p>Título, descrição e ficha técnica gerados no padrão do marketplace. Você ajusta o que quiser.</p>
+</div>
 </div>
 
-<div class="rv stepcard" style="background:#080b14;border:1px solid rgba(248,192,0,0.4);box-shadow:0 20px 45px rgba(248,192,0,0.12);border-radius:24px;padding:30px 26px;animation-delay:0.36s">
-<span class="ibadge stepping"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Mercado Livre"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="M3.3 7.3 12 12l8.7-4.7"/><path d="M12 22V12"/></svg></span>
-<div style="margin-top:18px;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#ffd21f;font-family:ui-monospace,Menlo,monospace">PASSO 04</div>
-<div class="passobar" style="margin-top:9px"><span></span></div>
-<div style="margin-top:16px;font-weight:800;font-size:19px;line-height:1.32;color:#fff">Venda. O fornecedor despacha.</div>
-<p style="margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#8b93a3">Pedido cai, o fornecedor recebe, emite NF-e, imprime a etiqueta e envia. Você acompanha e recebe.</p>
+<div class="rv flowstep" style="animation-delay:0.36s">
+<span class="flownode"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" role="img" aria-label="Mercado Livre"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="M3.3 7.3 12 12l8.7-4.7"/><path d="M12 22V12"/></svg></span>
+<div class="flowbody">
+<span class="flowghost" aria-hidden="true">04</span>
+<div class="flowlabel">PASSO 04</div>
+<div class="flowtitle">Venda. O fornecedor despacha.</div>
+<p>Pedido cai, o fornecedor recebe, emite NF-e, imprime a etiqueta e envia. Você acompanha e recebe.</p>
+</div>
 </div>
 
 </div>
