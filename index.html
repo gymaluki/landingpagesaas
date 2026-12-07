@@ -256,14 +256,6 @@ h2.rv{margin-top:16px!important}
 .car-nav:not(.touched) .car-next:not(:disabled){animation:carnudge 1.4s ease-in-out infinite}
 @media (max-width:760px){.steps4-wrap{padding:66px 36px 14px;scroll-padding:0 36px;scrollbar-width:none}.steps4-wrap::-webkit-scrollbar{display:none}.steps4-card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}.steps-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px}.gal-nav{display:block;position:absolute;inset:0;pointer-events:none}.gal-nav .car-btn{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;background:rgba(10,10,10,0.55);border-color:rgba(242,219,65,0.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:auto}.gal-nav .car-prev{left:10px}.gal-nav .car-next{right:10px}.gal-nav .car-dots{position:absolute;left:0;right:0;bottom:12px;justify-content:center;pointer-events:auto}.gal-nav .car-dot{background:rgba(255,255,255,0.6);box-shadow:0 1px 4px rgba(0,0,0,0.45)}.gal-nav .car-dot.on{background:#f2db41}}
 @media (prefers-reduced-motion:reduce){.car-nav .car-next{animation:none!important}}
-.sortdd{position:relative;z-index:5}
-.sortbtn{font:inherit;font-size:13px;color:#cbd2e0;background:transparent;border:1px solid rgba(242,219,65,0.25);padding:8px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s}
-.sortbtn:hover,.sortbtn[aria-expanded="true"]{border-color:rgba(242,219,65,0.6);color:#fff}
-.sortmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;padding:6px;border-radius:14px;background:#171209;border:1px solid rgba(242,219,65,0.3);box-shadow:0 18px 40px rgba(0,0,0,0.55);display:flex;flex-direction:column;gap:2px}
-.sortmenu[hidden]{display:none}
-.sortmenu button{font:inherit;font-size:13px;text-align:left;color:#cbd2e0;background:transparent;border:0;border-radius:10px;padding:10px 12px;cursor:pointer}
-.sortmenu button:hover{background:rgba(242,219,65,0.1);color:#fff}
-.sortmenu button.on{color:#f2db41;font-weight:700}
 #topo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(0,0,0,0),#000);z-index:-1;pointer-events:none}
 .hero-emblema{position:absolute;left:calc(50% + 320px);top:50%;width:360px;height:auto;margin-top:-145px;z-index:-1;opacity:.34;pointer-events:none;filter:drop-shadow(0 0 46px rgba(242,219,65,.22));animation:emblemfloat 7s ease-in-out infinite}
 @keyframes emblemfloat{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -18px;rotate:3deg}}
@@ -347,10 +339,6 @@ Venda sem estoque</div>
 <div>
 <div style="font-weight:700;font-size:20px">Catálogo</div>
 <div style="font-size:14px;color:#8b93a3;margin-top:4px;display:flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#3fd18f;font-weight:600"><span class="pingg" style="width:6px;height:6px;border-radius:50%;background:#3fd18f;flex:none"></span>estoque ao vivo</span></div>
-</div>
-<div style="display:flex;gap:8px">
-<span style="background:linear-gradient(145deg,#f2db41,#ddc120);color:#17120a;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(242,219,65,0.3)">Todos</span>
-<div class="sortdd"><button type="button" class="sortbtn" aria-haspopup="true" aria-expanded="false"><span class="sortlbl">Mais recentes</span> ▾</button><div class="sortmenu" hidden><button type="button" data-sort="recent" class="on">Mais recentes</button><button type="button" data-sort="chosen">Mais escolhidos</button><button type="button" data-sort="price-asc">Menor preço</button><button type="button" data-sort="price-desc">Maior preço</button></div></div>
 </div>
 </div>
 <div class="marqwrap" style="margin:22px -22px 0;overflow:hidden"><div class="marq" style="animation-duration:105s">
@@ -1051,34 +1039,6 @@ els.forEach(function(el){io.observe(el)});
       card.style.transform = '';
     });
   });
-})();
-</script>
-<script>
-(function(){
-var dd=document.querySelector('.sortdd');if(!dd)return;
-var btn=dd.querySelector('.sortbtn'),menu=dd.querySelector('.sortmenu'),lbl=dd.querySelector('.sortlbl');
-var marqs=[].slice.call(document.querySelectorAll('.marqwrap > .marq'));if(!marqs.length)return;
-var CHOSEN=[12,15,0,11,5,19,13,16,1,14,6,17,20,2,18,21,10,3,8,7,9,4],items=[];
-marqs.forEach(function(m){var a=[].slice.call(m.children[0].children),b=[].slice.call(m.children[1].children);
- a.forEach(function(card,i){var p=card.textContent.match(/R\$\s*([\d.]+,\d{2})/);
-  items.push({a:card,b:b[i],idx:items.length,price:p?parseFloat(p[1].replace(/\./g,'').replace(',','.')):0});});});
-var per=items.length/marqs.length;
-items.forEach(function(it){var r=CHOSEN.indexOf(it.idx);it.chosen=r<0?99+it.idx:r});
-var cmp={recent:function(x,y){return x.idx-y.idx},chosen:function(x,y){return x.chosen-y.chosen},
- 'price-asc':function(x,y){return x.price-y.price||x.idx-y.idx},'price-desc':function(x,y){return y.price-x.price||x.idx-y.idx}};
-function apply(key){var s=items.slice().sort(cmp[key]);
- marqs.forEach(function(m,r){var w=m.parentNode,start=Math.round(w.scrollLeft/236)%per,slot=[];
-  for(var k=0;k<per;k++)slot[(start+k)%per]=s[r*per+k];
-  w.style.transition='none';w.style.opacity='0';
-  slot.forEach(function(it){m.children[0].appendChild(it.a);m.children[1].appendChild(it.b)});
-  void w.offsetWidth;w.style.transition='opacity .45s ease';w.style.opacity='';});}
-function show(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v?'true':'false')}
-btn.addEventListener('click',function(e){e.stopPropagation();show(menu.hidden)});
-menu.addEventListener('click',function(e){var o=e.target.closest('button[data-sort]');if(!o)return;
- [].forEach.call(menu.children,function(x){x.classList.toggle('on',x===o)});
- lbl.textContent=o.textContent;show(false);apply(o.getAttribute('data-sort'));});
-document.addEventListener('click',function(e){if(!dd.contains(e.target))show(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')show(false)});
 })();
 </script>
 <script>
