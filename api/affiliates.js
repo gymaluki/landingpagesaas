@@ -1,5 +1,7 @@
 const { listAffiliates, createAffiliate, deleteAffiliate } = require('./_db');
 
+const SENHA = 'raia31';
+
 const RESERVED_SLUGS = ['afiliados', 'obrigado', 'api', 'assets', 'index.html', 'readme', 'fonte-editavel'];
 
 function slugify(raw) {
@@ -15,6 +17,12 @@ function slugify(raw) {
 
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (req.headers['x-senha'] !== SENHA) {
+    res.statusCode = 401;
+    res.end(JSON.stringify({ error: 'Senha incorreta.' }));
+    return;
+  }
 
   try {
     if (req.method === 'GET') {

@@ -39,7 +39,17 @@ th{color:var(--muted);font-weight:500}
 .empty{color:var(--muted);font-size:13px;padding:12px 0}
 </style></head>
 <body>
-<div class="wrap">
+<div class="wrap" id="lock" style="max-width:380px;margin-top:12vh">
+  <div class="card">
+    <h2>Painel de afiliados</h2>
+    <form id="lockForm">
+      <div class="field"><label>Senha</label><input id="senha" type="password" required autofocus></div>
+      <button class="btn-primary" type="submit">Entrar</button>
+      <div class="msg err" id="lockMsg"></div>
+    </form>
+  </div>
+</div>
+<div class="wrap" id="painel" style="display:none">
   <h1>Painel de afiliados — Forboox</h1>
   <p class="sub">Cadastre um afiliado, escolha o slug e os links de checkout dele. O link do afiliado vai ser <b>www.forboox.com.br/&lt;slug&gt;</b>.</p>
 
@@ -62,6 +72,18 @@ th{color:var(--muted);font-weight:500}
 </div>
 
 <script>
+let senha = sessionStorage.getItem('senhaAfiliados') || '';
+const H = () => ({ 'x-senha': senha });
+function travar(m){ document.getElementById('painel').style.display='none'; document.getElementById('lock').style.display='block'; document.getElementById('lockMsg').textContent = m || ''; }
+function abrir(){ document.getElementById('lock').style.display='none'; document.getElementById('painel').style.display='block'; loadList(); }
+document.getElementById('lockForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  senha = document.getElementById('senha').value;
+  const r = await fetch('/api/affiliates', { headers: H() });
+  if (r.status === 401) { travar('Senha incorreta.'); return; }
+  sessionStorage.setItem('senhaAfiliados', senha);
+  abrir();
+});
 const form = document.getElementById('form');
 const msg = document.getElementById('msg');
 const submitBtn = document.getElementById('submitBtn');
@@ -74,7 +96,8 @@ function escapeHtml(s){
 async function loadList(){
   listWrap.innerHTML = '<div class="empty">Carregando...</div>';
   try{
-    const r = await fetch('/api/affiliates');
+    const r = await fetch('/api/affiliates', { headers: H() });
+    if (r.status === 401) { sessionStorage.removeItem('senhaAfiliados'); travar('Digite a senha.'); return; }
     const data = await r.json();
     if(!Array.isArray(data) || data.length === 0){
       listWrap.innerHTML = '<div class="empty">Nenhum afiliado cadastrado ainda.</div>';
@@ -99,7 +122,7 @@ async function loadList(){
     listWrap.querySelectorAll('.del').forEach(b => b.addEventListener('click', async () => {
       if(!confirm('Excluir este afiliado?')) return;
       b.disabled = true;
-      await fetch('/api/affiliates?id=' + encodeURIComponent(b.dataset.id), { method: 'DELETE' });
+      await fetch('/api/affiliates?id=' + encodeURIComponent(b.dataset.id), { method: 'DELETE', headers: H() });
       loadList();
     }));
   }catch(e){
@@ -124,7 +147,7 @@ form.addEventListener('submit', async (e) => {
   try{
     const r = await fetch('/api/affiliates', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...H() },
       body: JSON.stringify(payload),
     });
     const data = await r.json();
@@ -146,6 +169,6 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-loadList();
+if (senha) abrir();
 </script>
 </body></html>`;
