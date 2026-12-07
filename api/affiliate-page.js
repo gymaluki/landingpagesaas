@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { getAffiliateBySlug } = require('./_db');
 
-const DEFAULT_MONTHLY_URL = 'https://checkout.applyfy.com.br/checkout/cmwnut48s08kt01q39z5x1el6?offer=M9LOE3B';
+const DEFAULT_MONTHLY_URL = 'https://checkout.applyfy.com.br/checkout/cmwnut48s08kt01q39z5x1el6?offer=37ALO67';
 const DEFAULT_CHECKOUT_URL = 'https://checkout.applyfy.com.br/checkout/cmwnv14zs3amw01prtsbv5er2?offer=2ZLD9FT';
 
 function notFoundPage() {
