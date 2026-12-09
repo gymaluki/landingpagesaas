@@ -57,7 +57,7 @@ th{color:var(--muted);font-weight:500}
     <h2>Novo afiliado</h2>
     <form id="form">
       <div class="field"><label>Nome do afiliado</label><input id="name" placeholder="Ex: João Silva" required></div>
-      <div class="field"><label>Slug (vai depois da barra, só letras/números/hífen)</label><input id="slug" placeholder="Ex: joaosilva" required></div>
+      <div class="field"><label>Slug (vai depois da barra, só letras/números/hífen)</label><input id="slug" placeholder="Ex: vendas, oferta, mlx, k7" required><div class="small" style="margin-top:6px">Não use o seu nome nem o nome de ninguém. Coloque uma palavra que faça sentido (ex: vendas, oferta) ou umas letras quaisquer (ex: mlx, k7).</div></div>
       <div class="field"><label>Link do checkout (anual)</label><input id="checkout_url" placeholder="https://checkout.applyfy.com.br/..." required></div>
       <div class="field"><label>Link do mensal</label><input id="monthly_url" placeholder="https://checkout.applyfy.com.br/..." required></div>
       <button class="btn-primary" type="submit" id="submitBtn">Criar link de afiliado</button>
